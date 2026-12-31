@@ -11,12 +11,28 @@
   *{box-sizing:border-box}
   html,body{margin:0;background:#fff}
   img{display:block;width:100%;height:auto}
-  .nav{position:fixed;top:0;left:0;width:100%;z-index:100}
+  .nav{position:fixed;top:calc(14 * var(--u));left:calc(60 * var(--u));width:calc(1320 * var(--u));height:calc(60 * var(--u));border-radius:999px;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.7);box-shadow:0 calc(10 * var(--u)) calc(36 * var(--u)) rgba(10,30,110,.14),inset 0 1px 0 rgba(255,255,255,.85);z-index:100;display:flex;align-items:center;padding:0 calc(14 * var(--u)) 0 calc(30 * var(--u));gap:calc(20 * var(--u))}
+  .nav{font-family:Inter,"Helvetica Neue",Arial,sans-serif}
+  .nav a{text-decoration:none}
+  .nav .brand{display:block;width:calc(100 * var(--u));height:auto;flex:none}
+  .nav .bl{display:block;flex:none}
+  .nav .links{display:flex;gap:calc(6 * var(--u));margin:0 auto;position:static;transform:none;height:auto}
+  .nav .links a{position:static;display:block;font-size:calc(15 * var(--u));font-weight:600;color:#2a3350;line-height:calc(38 * var(--u));height:calc(38 * var(--u));padding:0 calc(16 * var(--u));border-radius:999px;border:0;transition:background .2s,color .2s}
+  .nav .links a:hover{background:rgba(45,90,241,.08)}
+  .nav .links a.on{background:rgba(45,90,241,.12);color:#2D5AF1;border:0}
+  .nav .sw{position:static;display:flex;direction:ltr;width:calc(84 * var(--u));height:calc(32 * var(--u));padding:calc(3 * var(--u));border-radius:999px;background:rgba(20,40,110,.08);flex:none}
+  .nav .sw a{position:static;flex:1;border-radius:999px;font-size:calc(12 * var(--u));font-weight:700;color:#6b738a;display:flex;align-items:center;justify-content:center}
+  .nav .sw a.on{background:#fff;color:#111;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  .nav .si{position:static;font-size:calc(14 * var(--u));font-weight:600;color:#1a2140;white-space:nowrap;padding:0 calc(6 * var(--u));flex:none}
+  .nav .dl{position:static;width:auto;height:calc(40 * var(--u));padding:0 calc(22 * var(--u));border-radius:999px;background:#2D5AF1;color:#fff;font-size:calc(14 * var(--u));font-weight:600;display:flex;align-items:center;white-space:nowrap;flex:none;box-shadow:0 calc(6 * var(--u)) calc(16 * var(--u)) rgba(45,90,241,.35)}
+  .nav a{cursor:pointer}
   /* Hero stays pinned (bottom aligned if taller than the screen); Platform slides over it */
-  .hero{position:sticky;top:min(0px,calc(100vh - 840 * var(--u)));z-index:1;background:#0a2bd0}
-  .hero video{position:absolute;left:0;top:calc(80 * var(--u));width:100%;height:calc(760 * var(--u));object-fit:cover}
+  .hero{position:sticky;top:0;z-index:1;background:#0a2bd0;height:min(calc(760 * var(--u)),100vh);overflow:hidden}
+  .hero .hs{position:absolute;left:0;bottom:calc(-1 * clamp(0px, (760 * var(--u) - 100vh) / 2, 60 * var(--u)));width:100%;height:calc(760 * var(--u));overflow:hidden}
+  .hero .hs>img{position:absolute;left:0;top:calc(-80 * var(--u));width:100%;height:auto}
+  .hero video{position:absolute;left:0;top:0;width:100%;height:calc(800 * var(--u));object-fit:cover}
   /* Platform pins the same way; "How do I start" slides over it */
-  .platform{background:#F5F7FD;position:sticky;top:min(0px,calc(100vh - 860 * var(--u)));z-index:2;height:calc(860 * var(--u));overflow:hidden;box-shadow:0 calc(-24 * var(--u)) calc(60 * var(--u)) rgba(10,30,100,.18)}
+  .platform{background:#F5F7FD;position:sticky;top:min(0px,calc(100vh - 800 * var(--u)));z-index:2;height:calc(800 * var(--u));overflow:hidden;box-shadow:0 calc(-24 * var(--u)) calc(60 * var(--u)) rgba(10,30,100,.18)}
   .platform .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .start,.data,.footer{position:relative}
   .start{z-index:3;box-shadow:0 calc(-24 * var(--u)) calc(60 * var(--u)) rgba(10,30,100,.14)}
@@ -43,6 +59,7 @@
   .cards{position:absolute;inset:0;pointer-events:none}
   .card{position:absolute;width:calc(250 * var(--u));height:calc(74 * var(--u));opacity:0;will-change:transform,opacity;filter:drop-shadow(0 calc(10 * var(--u)) calc(18 * var(--u)) rgba(30,60,200,.25))}
   .card img{width:100%;height:100%}
+  .stage{position:absolute;inset:0;transform:translateY(0)}
   .phone{position:absolute;left:calc(560 * var(--u));top:calc(99 * var(--u));width:calc(321 * var(--u));opacity:0;transform:translateY(calc(60 * var(--u))) scale(.96);transition:opacity .6s ease-out,transform .6s ease-out;filter:drop-shadow(0 calc(30 * var(--u)) calc(40 * var(--u)) rgba(20,40,120,.28))}
   .phone img{width:100%}
 
@@ -50,7 +67,7 @@
   .platform.phone-on .word,.platform.phone-on .logo{opacity:0;transform:translateY(calc(-20 * var(--u)));transition:opacity .4s ease-in,transform .4s ease-in;transition-delay:0s}
   .platform.phone-on .phone{opacity:1;transform:none;transition-delay:.35s}
   @media (prefers-reduced-motion:reduce){.word,.logo,.phone{transition:none!important}}
-  .nav a,.footer a{position:absolute;display:block;cursor:pointer}
+  .footer a{position:absolute;display:block;cursor:pointer}
 </style>
 <link rel="preload" as="image" href="img/hero.jpg">
 <style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.12s}</style>
@@ -58,18 +75,18 @@
 <script>addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){["img/wire/firm_head.png", "img/wire/firm.webp", "img/wire/services_head.png", "img/wire/services.webp", "img/wire/news_head.png", "img/wire/news.webp", "img/wire/support_head.png", "img/wire/support.webp"].forEach(function(u){var l=document.createElement('link');l.rel='prefetch';l.as='image';l.href=u;document.head.appendChild(l);});});});</script>
 </head>
 <body>
-  <div class="nav"><img src="img/nav.jpg" alt="GRW navigation"><a href="index.html" aria-label="home" style="left:calc(546 * var(--u));top:calc(18 * var(--u));width:calc(44 * var(--u));height:calc(40 * var(--u))"></a><a href="firm.html" aria-label="firm" style="left:calc(610 * var(--u));top:calc(18 * var(--u));width:calc(63 * var(--u));height:calc(39 * var(--u))"></a><a href="services.html" aria-label="services" style="left:calc(693 * var(--u));top:calc(18 * var(--u));width:calc(61 * var(--u));height:calc(39 * var(--u))"></a><a href="news.html" aria-label="news" style="left:calc(774 * var(--u));top:calc(18 * var(--u));width:calc(41 * var(--u));height:calc(39 * var(--u))"></a><a href="support.html" aria-label="support" style="left:calc(835 * var(--u));top:calc(18 * var(--u));width:calc(59 * var(--u));height:calc(39 * var(--u))"></a><a href="ar.html" aria-label="Arabic" style="left:calc(1118 * var(--u));top:calc(20 * var(--u));width:calc(43 * var(--u));height:calc(30 * var(--u))"></a></div>
+  <nav class="nav"><a class="bl" href="index.html"><img class="brand" src="img/logo_word.svg" alt="GRW"></a><div class="links"><a class="on" href="index.html">Home</a><a href="firm.html">Our Firm</a><a href="services.html">Services</a><a href="news.html">News</a><a href="support.html">Support</a></div><div class="sw"><a class="on" href="index.html">EN</a><a href="ar.html">AR</a></div><a class="si" href="#">Sign in</a><a class="dl" href="#">Download App</a></nav>
 
-  <section class="hero"><img src="img/hero.jpg" alt="GRW hero"><video src="vid/hero.mp4" poster="img/hero_poster.jpg" muted loop autoplay playsinline preload="auto" aria-hidden="true"></video></section>
+  <section class="hero"><div class="hs"><img src="img/hero.jpg" alt="GRW hero"><video src="vid/hero.mp4" poster="img/hero_poster.jpg" muted loop autoplay playsinline preload="auto" aria-hidden="true"></video></div></section>
 
-  <section class="platform" id="platform">
+  <section class="platform" id="platform"><div class="stage">
     
     <div class="word w1">Know.</div>
     <div class="word w2">Invest.</div>
     <div class="logo"><img src="img/logo_word.svg" alt="GRW"></div>
     <div class="cards" id="cards"><div class="card" style="left:calc(1075 * var(--u));top:calc(393 * var(--u))"><img src="img/cards/c0.png" alt=""></div><div class="card" style="left:calc(1046 * var(--u));top:calc(290 * var(--u))"><img src="img/cards/c1.png" alt=""></div><div class="card" style="left:calc(963 * var(--u));top:calc(200 * var(--u))"><img src="img/cards/c2.png" alt=""></div><div class="card" style="left:calc(835 * var(--u));top:calc(125 * var(--u))"><img src="img/cards/c3.png" alt=""></div><div class="card" style="left:calc(678 * var(--u));top:calc(98 * var(--u))"><img src="img/cards/c4.png" alt=""></div><div class="card" style="left:calc(512 * var(--u));top:calc(98 * var(--u))"><img src="img/cards/c5.png" alt=""></div><div class="card" style="left:calc(355 * var(--u));top:calc(133 * var(--u))"><img src="img/cards/c6.png" alt=""></div><div class="card" style="left:calc(227 * var(--u));top:calc(200 * var(--u))"><img src="img/cards/c7.png" alt=""></div><div class="card" style="left:calc(144 * var(--u));top:calc(290 * var(--u))"><img src="img/cards/c8.png" alt=""></div><div class="card" style="left:calc(115 * var(--u));top:calc(393 * var(--u))"><img src="img/cards/c9.png" alt=""></div><div class="card" style="left:calc(144 * var(--u));top:calc(496 * var(--u))"><img src="img/cards/c10.png" alt=""></div><div class="card" style="left:calc(227 * var(--u));top:calc(586 * var(--u))"><img src="img/cards/c11.png" alt=""></div><div class="card" style="left:calc(355 * var(--u));top:calc(653 * var(--u))"><img src="img/cards/c12.png" alt=""></div><div class="card" style="left:calc(512 * var(--u));top:calc(688 * var(--u))"><img src="img/cards/c13.png" alt=""></div><div class="card" style="left:calc(678 * var(--u));top:calc(688 * var(--u))"><img src="img/cards/c14.png" alt=""></div><div class="card" style="left:calc(835 * var(--u));top:calc(653 * var(--u))"><img src="img/cards/c15.png" alt=""></div><div class="card" style="left:calc(963 * var(--u));top:calc(586 * var(--u))"><img src="img/cards/c16.png" alt=""></div><div class="card" style="left:calc(1046 * var(--u));top:calc(496 * var(--u))"><img src="img/cards/c17.png" alt=""></div></div>
     <div class="phone"><img src="img/phone_body.png" alt="GRW app"></div>
-  </section>
+  </div></section>
 
   <section class="start"><img src="img/start.jpg" alt="How do I start?"></section>
   <section class="data" id="data"><img class="bgimg" src="img/data_bg.jpg" alt="GRW data"><div class="strips" id="strips"><div class="strip open" tabindex="0"><img class="c" src="img/strips/c0.webp" alt=""><img class="e" src="img/strips/e0.webp" alt=""></div><div class="strip" tabindex="0"><img class="c" src="img/strips/c1.webp" alt=""><img class="e" src="img/strips/e1.webp" alt=""></div><div class="strip" tabindex="0"><img class="c" src="img/strips/c2.webp" alt=""><img class="e" src="img/strips/e2.webp" alt=""></div><div class="strip" tabindex="0"><img class="c" src="img/strips/c3.webp" alt=""><img class="e" src="img/strips/e3.webp" alt=""></div><div class="strip" tabindex="0"><img class="c" src="img/strips/c4.webp" alt=""><img class="e" src="img/strips/e4.webp" alt=""></div><div class="strip" tabindex="0"><img class="c" src="img/strips/c5.webp" alt=""><img class="e" src="img/strips/e5.webp" alt=""></div><div class="strip" tabindex="0"><img class="c" src="img/strips/c6.webp" alt=""><img class="e" src="img/strips/e6.webp" alt=""></div></div></section>
@@ -96,7 +113,7 @@
   function frame(now){
     raf=requestAnimationFrame(frame);
     if(now<startAt){return;}
-    var t=TAU0+(((now-startAt)/1000)%LOOP),k=document.documentElement.clientWidth/1440;
+    var t=TAU0+((((now-startAt)/1000)/1.6)%LOOP),k=document.documentElement.clientWidth/1440;
     for(var i=0;i<cards.length;i++){
       var ph=th[i]+2*Math.PI*(t-TAU0)/LOOP;
       var cx=CX+RX*Math.cos(ph),cy=CY+RY*Math.sin(ph);
