@@ -32,7 +32,7 @@
   .hero .hs>img{position:absolute;left:0;top:calc(-80 * var(--u));width:100%;height:auto}
   .hero video{position:absolute;left:0;top:0;width:100%;height:calc(800 * var(--u));object-fit:cover}
   /* Platform pins the same way; "How do I start" slides over it */
-  .platform{background:#F5F7FD;position:sticky;top:min(0px,calc(100vh - 690 * var(--u)));z-index:2;height:calc(690 * var(--u));overflow:hidden;box-shadow:0 calc(-24 * var(--u)) calc(60 * var(--u)) rgba(10,30,100,.18)}
+  .platform{background:#F5F7FD;position:sticky;top:min(0px,calc(100vh - 660 * var(--u)));z-index:2;height:calc(660 * var(--u));overflow:hidden;box-shadow:0 calc(-24 * var(--u)) calc(60 * var(--u)) rgba(10,30,100,.18)}
   .platform .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .start,.data,.footer{position:relative}
   .start{z-index:3;box-shadow:0 calc(-24 * var(--u)) calc(60 * var(--u)) rgba(10,30,100,.14)}
@@ -73,12 +73,12 @@
   .card{position:absolute;width:calc(250 * var(--u));height:calc(74 * var(--u));opacity:0;will-change:transform,opacity;filter:drop-shadow(0 calc(10 * var(--u)) calc(18 * var(--u)) rgba(30,60,200,.25))}
   .card img{width:100%;height:100%}
   .stage{position:absolute;inset:0;transform:translateY(calc(-44 * var(--u))) scale(.8);transform-origin:50% calc(430 * var(--u))}
-  .phone{position:absolute;left:calc(560 * var(--u));top:calc(99 * var(--u));width:calc(321 * var(--u));opacity:0;transform:translateY(calc(60 * var(--u))) scale(.96);transition:opacity .6s ease-out,transform .6s ease-out;filter:drop-shadow(0 calc(30 * var(--u)) calc(40 * var(--u)) rgba(20,40,120,.28))}
+  .phone{position:absolute;left:calc(560 * var(--u));top:calc(99 * var(--u));width:calc(321 * var(--u));opacity:0;transform:translateY(calc(60 * var(--u))) scale(.96);transition:opacity .3s ease-out,transform .3s ease-out;filter:drop-shadow(0 calc(30 * var(--u)) calc(40 * var(--u)) rgba(20,40,120,.28))}
   .phone img{width:100%}
 
   .platform.words .word,.platform.words .logo{opacity:1;transform:none}
-  .platform.phone-on .word,.platform.phone-on .logo{opacity:0;transform:translateY(calc(-20 * var(--u)));transition:opacity .4s ease-in,transform .4s ease-in;transition-delay:0s}
-  .platform.phone-on .phone{opacity:1;transform:none;transition-delay:.35s}
+  .platform.phone-on .word,.platform.phone-on .logo{opacity:0;transform:translateY(calc(-20 * var(--u)));transition:opacity .2s ease-in,transform .2s ease-in;transition-delay:0s}
+  .platform.phone-on .phone{opacity:1;transform:none;transition-delay:0s}
   @media (prefers-reduced-motion:reduce){.word,.logo,.phone{transition:none!important}}
   .footer a{position:absolute;display:block;cursor:pointer}
 
@@ -196,7 +196,7 @@
 .ht .btn{display:inline-flex;align-items:center;gap:calc(10 * var(--u));margin-top:calc(32 * var(--u));height:calc(50 * var(--u));padding:0 calc(26 * var(--u));border-radius:999px;background:#fff;color:#0b1d6e;font-size:calc(16 * var(--u));font-weight:700;text-decoration:none;transition:transform .3s}
 .ht .btn:hover{transform:translateY(calc(-2 * var(--u)))}
 .ht .lic{margin-top:calc(34 * var(--u));width:calc(76 * var(--u));text-align:center;font-size:calc(12 * var(--u));line-height:calc(22 * var(--u));font-weight:600;white-space:nowrap}
-.ht .lic img{display:block;width:calc(76 * var(--u));height:calc(76 * var(--u));margin-top:calc(4 * var(--u))}</style></head>
+.ht .lic img{display:block;width:calc(76 * var(--u));height:calc(76 * var(--u));margin-top:calc(4 * var(--u))}</style><style>.platform .stage{transform:translateY(calc(-65 * var(--u))) scale(.8)!important}.word{top:calc(338 * var(--u))!important}.logo{top:calc(366 * var(--u))!important}.wd{top:calc(338 * var(--u))!important}</style></head>
 <body><div class="navbk"></div>
   <nav class="nav"><a class="bl" href="index.html"><img class="brand" src="img/logo_word.svg" alt="GRW"></a><div class="links"><a class="on" href="index.html">Home</a><a href="firm.html">Our Firm</a><a href="services.html">Services</a><a href="news.html">News</a><a href="support.html">Support</a></div><div class="sw"><a class="on" href="index.html">EN</a><a href="ar.html?v=4">AR</a></div><a class="si" href="#">Sign in</a><a class="dl" href="#">Download App</a></nav>
 
@@ -267,7 +267,7 @@
     var dt=Math.min(.05,(now-last)/1000);last=now;
     sp+=(tgt-sp)*Math.min(1,dt*7);acc+=dt*sp;
     pmx+=(mx-pmx)*Math.min(1,dt*6);pmy+=(my-pmy)*Math.min(1,dt*6);
-    var t=TAU0+((acc/1.6)%LOOP),k=document.documentElement.clientWidth/1440;
+    var t=TAU0+((acc/2.8)%LOOP),k=document.documentElement.clientWidth/1440;
     
     var fe=false;
     for(var i=0;i<cards.length;i++){
@@ -298,12 +298,12 @@
     clear();
     p.classList.remove('phone-on');
     p.classList.add('words');
-    timers.push(setTimeout(function(){p.classList.add('phone-on');startAt=performance.now()+950;nextAt=startAt+3200;lastPick=0;if(!raf)raf=requestAnimationFrame(frame);timers.push(setTimeout(function(){showFeature(0);},650));},2800));
+    timers.push(setTimeout(function(){p.classList.add('phone-on');startAt=performance.now()+400;nextAt=startAt+3000;lastPick=0;if(!raf)raf=requestAnimationFrame(frame);timers.push(setTimeout(function(){showFeature(0);},200));},1700));
   }
   function reset(){clear();stopCards();p.classList.remove('words','phone-on');}
   new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting && e.intersectionRatio>0.25){ if(!p.classList.contains('words')&&!p.classList.contains('phone-on')) play(); } else if(!e.isIntersecting){ reset(); } });
-  },{threshold:[0,0.25,0.5]}).observe(p);window.__pf={play:play,reset:reset,el:p};
+    es.forEach(function(e){ if(e.isIntersecting && e.intersectionRatio>0.04){ if(!p.classList.contains('words')&&!p.classList.contains('phone-on')) play(); } else if(!e.isIntersecting){ reset(); } });
+  },{threshold:[0,0.04,0.25,0.5]}).observe(p);window.__pf={play:play,reset:reset,el:p};
 })();
 
 (function(){
