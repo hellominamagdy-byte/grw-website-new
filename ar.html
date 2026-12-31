@@ -127,9 +127,9 @@
 .st-s:hover{transform:translateY(calc(-6 * var(--u)))}
 .st-s.on{background:linear-gradient(150deg,#4a79ff,#1f45e6 70%);border-color:transparent;box-shadow:0 calc(22 * var(--u)) calc(44 * var(--u)) rgba(45,90,241,.35);transform:translateY(calc(-10 * var(--u)))}
 .st-top{display:flex;justify-content:space-between;align-items:flex-start;flex-direction:row}
-.st-n{font-size:calc(74 * var(--u));line-height:1;font-weight:800;color:#2D5AF1;transition:color .5s,transform .6s cubic-bezier(.34,1.56,.64,1);font-family:Cairo,sans-serif}
+.st-n{font-size:calc(46 * var(--u));line-height:1;font-weight:800;color:#2D5AF1;transition:color .5s,transform .6s cubic-bezier(.34,1.56,.64,1);font-family:Cairo,sans-serif}
 .st-s.on .st-n{color:#fff;transform:scale(1.08)}
-.st-ic{width:calc(56 * var(--u));height:calc(56 * var(--u));border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 calc(6 * var(--u)) calc(16 * var(--u)) rgba(45,90,241,.14);transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.st-ic{width:calc(48 * var(--u));height:calc(48 * var(--u));border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 calc(6 * var(--u)) calc(16 * var(--u)) rgba(45,90,241,.14);transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
 .st-s.on .st-ic{transform:rotate(-12deg) scale(1.08)}
 .st-ic svg{width:calc(28 * var(--u));height:calc(28 * var(--u));stroke:#2D5AF1;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .st-t{font-size:calc(24 * var(--u));line-height:1.2;font-weight:700;color:#0e1424;transition:color .5s}
@@ -137,7 +137,7 @@
 .st-s.on .st-t{color:#fff}.st-s.on .st-d{color:rgba(255,255,255,.85)}
 .st-bar{position:absolute;left:0;right:0;bottom:0;height:calc(5 * var(--u));background:transparent}
 .st-bar i{display:block;height:100%;width:0;background:rgba(255,255,255,.9);transform-origin:right}
-.st-s.on .st-bar i{animation:stb 3.2s linear forwards}
+.st-s.on .st-bar i{animation:stb 2.2s linear forwards}
 .st-w.pause .st-s.on .st-bar i{animation-play-state:paused}
 @keyframes stb{to{width:100%}}
 .st-dl{width:calc(340 * var(--u));border-radius:calc(26 * var(--u));border:1px solid #dbe4fb;background:#fff;padding:calc(22 * var(--u));display:flex;flex-direction:column;gap:calc(18 * var(--u));justify-content:center;box-shadow:0 calc(14 * var(--u)) calc(34 * var(--u)) rgba(30,60,200,.08);text-align:right}
@@ -236,7 +236,7 @@
     sp+=(tgt-sp)*Math.min(1,dt*7);acc+=dt*sp;
     pmx+=(mx-pmx)*Math.min(1,dt*6);pmy+=(my-pmy)*Math.min(1,dt*6);
     var t=TAU0+((acc/1.6)%LOOP),k=document.documentElement.clientWidth/1440;
-    var ph0=p.querySelector('.phone img');if(ph0)ph0.style.transform='perspective(1100px) rotateY('+(pmx*7).toFixed(2)+'deg) rotateX('+(-pmy*5).toFixed(2)+'deg)';
+    
     var fe=false;
     for(var i=0;i<cards.length;i++){
       var ph=th[i]+2*Math.PI*(t-TAU0)/LOOP;
@@ -285,7 +285,7 @@
 <script>
 (function(){var b=document.body,h=document.querySelector('.hero');function f(){var y=window.scrollY||0,t=(h?h.offsetHeight:700)*.55;b.classList.toggle('sc',y>t);}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
 </script><script>(function(){var s=document.querySelectorAll('.st-s'),w=document.querySelector('.st-w'),cur=0,tm=0,vis=false;
-function go(i){cur=i;s.forEach(function(e,k){e.classList.toggle('on',k===i);});clearTimeout(tm);if(vis&&!w.classList.contains('pause'))tm=setTimeout(function(){go((cur+1)%s.length);},3200);}
+function go(i){cur=i;s.forEach(function(e,k){e.classList.toggle('on',k===i);});clearTimeout(tm);if(vis&&!w.classList.contains('pause'))tm=setTimeout(function(){go((cur+1)%s.length);},2300);}
 s.forEach(function(e,k){e.addEventListener('click',function(){go(k);});e.addEventListener('mouseenter',function(){w.classList.add('pause');clearTimeout(tm);go(k);w.classList.add('pause');clearTimeout(tm);});e.addEventListener('mouseleave',function(){w.classList.remove('pause');go(cur);});});
 new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis)go(cur);else clearTimeout(tm);},{threshold:.4}).observe(w);go(0);})();</script></body>
 </html>
